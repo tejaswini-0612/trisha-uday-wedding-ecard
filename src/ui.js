@@ -191,41 +191,56 @@ function calendar() {
 function music() {
   const btn = document.getElementById('music');
   const audio = document.getElementById('song');
-  audio.volume = 0;
   let playing = false;
+  let userPaused = false; // only the guest's own button press stops the music
+
   const set = (on) => {
     playing = on;
     btn.setAttribute('aria-pressed', String(on));
     btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
+    if (on) btn.classList.add('played');
   };
-  const fadeTo = (v, d = 1.6, done) => gsap.to(audio, { volume: v, duration: d, ease: 'sine.inOut', overwrite: true, onComplete: done });
-  const play = async () => {
+  const fadeTo = (v, d, done) => gsap.to(audio, { volume: v, duration: d, ease: 'sine.inOut', overwrite: true, onComplete: done });
+
+  const start = async () => {
+    if (playing || userPaused) return true;
     try {
+      audio.volume = 0;
       await audio.play();
-      set(true); btn.classList.add('played');
-      fadeTo(0.85);
+      set(true);
+      fadeTo(0.85, 1.6);
       return true;
     } catch { return false; }
   };
-  const pause = () => { set(false); fadeTo(0, 0.6, () => audio.pause()); };
+
+  // Browsers refuse sound until the guest's first touch, click or key press.
+  // Keep listening for that first gesture until the music is actually playing.
+  const gestures = ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'click', 'keydown'];
+  const onGesture = async (e) => { if (btn.contains(e.target)) return; if (await start()) gestures.forEach((ev) => removeEventListener(ev, onGesture, true)); };
+  gestures.forEach((ev) => addEventListener(ev, onGesture, { capture: true, passive: true }));
 
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
-    unlockOff();
-    playing ? pause() : play();
+    if (playing) {
+      userPaused = true;
+      set(false);
+      fadeTo(0, 0.6, () => audio.pause());
+    } else {
+      userPaused = false;
+      start();
+    }
   });
 
-  // Browsers only allow sound after a first touch/click/key — start then, quietly fading in.
-  const unlock = () => { if (!playing && !btn.classList.contains('played')) play(); unlockOff(); };
-  const unlockOff = () => ['pointerdown', 'keydown', 'touchend'].forEach((ev) => removeEventListener(ev, unlock, true));
-  ['pointerdown', 'keydown', 'touchend'].forEach((ev) => addEventListener(ev, unlock, { capture: true }));
-  play(); // works where autoplay is allowed
-
-  // pause when the tab is hidden, resume when back
+  // If the browser itself pauses playback (call, other media), pick it back up
+  // unless the guest pressed pause.
+  audio.addEventListener('pause', () => {
+    if (!userPaused && playing) setTimeout(() => { if (!userPaused) audio.play().catch(() => {}); }, 300);
+  });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && playing) { audio.pause(); btn.dataset.resume = '1'; }
-    else if (!document.hidden && btn.dataset.resume) { delete btn.dataset.resume; audio.play().catch(() => {}); }
+    if (!document.hidden && !userPaused && audio.paused && playing) audio.play().catch(() => {});
   });
+
+  start(); // plays immediately wherever the browser allows autoplay
 
   animate(btn, { opacity: [0, 1], y: [20, 0], scale: [0.8, 1] }, { type: 'spring', stiffness: 160, damping: 16, delay: 1.2 });
 }
