@@ -177,7 +177,7 @@ function calendar() {
   const loc = 'Taj Taal Kutir, Eco Park Gate No. 1, New Town, Kolkata, West Bengal 700161';
   const events = {
     sangeet: { text: 'Sangeet · Trisha & Uday', dates: '20270220/20270221', details: 'Sangeet — 6:00 PM onwards, Saturday 20 February 2027.' },
-    wedding: { text: 'Wedding Ceremony · Trisha & Uday', dates: '20270221/20270222', details: 'Wedding Ceremony — Sunday 21 February 2027.' },
+    wedding: { text: 'Wedding Ceremony · Trisha & Uday', dates: '20270221/20270222', details: 'Wedding Ceremony — 3:30 PM onwards, Sunday 21 February 2027.' },
   };
   document.querySelectorAll('[data-cal]').forEach((a) => {
     const e = events[a.dataset.cal];
