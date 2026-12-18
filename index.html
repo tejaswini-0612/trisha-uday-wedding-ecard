@@ -20,13 +20,19 @@
   <canvas id="gl" aria-hidden="true"></canvas>
 
   <!-- Opening sequence (no interaction, plays by itself) -->
-  <div id="intro" aria-hidden="true">
-    <div class="intro-vignette"></div>
-    <p class="intro-line intro-top"><span>Kolkata</span></p>
-    <p class="intro-line intro-bottom"><span>21 · 02 · 2027</span></p>
-    <div class="intro-veil"></div>
+  <div id="intro">
+    <div class="intro-vignette" aria-hidden="true"></div>
+    <p class="intro-line intro-top" aria-hidden="true"><span>Kolkata</span></p>
+    <p class="intro-line intro-bottom" aria-hidden="true"><span>21 · 02 · 2027</span></p>
+    <button id="openBtn" class="open-btn" type="button" aria-label="Tap to open the invitation from Trisha and Uday">
+      <span class="open-kicker" aria-hidden="true">You are invited</span>
+      <span class="open-names" aria-hidden="true">Trisha <i>&amp;</i> Uday</span>
+      <span class="open-seal" aria-hidden="true"><span class="open-pulse"></span><span class="open-pulse p2"></span><b>T<i>&amp;</i>U</b></span>
+      <span class="open-label" aria-hidden="true">Tap to open</span>
+    </button>
+    <div class="intro-veil" aria-hidden="true"></div>
   </div>
-  <p class="sr-only" role="status" id="introStatus">Opening the invitation for Trisha and Uday.</p>
+  <p class="sr-only" role="status" id="introStatus"></p>
 
   <button id="music" class="music" type="button" aria-pressed="false" aria-label="Play music">
     <span class="music-disc" aria-hidden="true">

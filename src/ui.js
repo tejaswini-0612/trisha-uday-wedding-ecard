@@ -204,6 +204,7 @@ function music() {
 
   const start = async () => {
     if (playing || userPaused) return true;
+    if (!audio.paused) { set(true); return true; } // already started by the tap-to-open
     try {
       audio.volume = 0;
       await audio.play();

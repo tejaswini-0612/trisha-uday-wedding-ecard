@@ -52,9 +52,7 @@ async function fonts() {
 function introText() {
   document.querySelectorAll('.intro-line span').forEach((s) => splitChars(s));
   const chars = document.querySelectorAll('.intro-line .ch');
-  gsap.fromTo(chars, { opacity: 0, y: 14, filter: 'blur(6px)' }, {
-    opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, stagger: 0.05, ease: 'power3.out', delay: reduced ? 0 : 0.9,
-  });
+  gsap.set(chars, { opacity: 1 }); // already on screen from the tap-to-open page
   gsap.to(chars, { opacity: 0, y: -10, duration: 0.6, stagger: 0.02, ease: 'power2.in', delay: reduced ? 1.6 : 5.4 });
 }
 
@@ -66,7 +64,6 @@ async function start() {
   addEventListener('resize', () => { size(); ScrollTrigger.refresh(); });
 
   active = intro;
-  introText();
   // pre-compile the world so the hand-off is seamless
   renderer.compile(world.scene, world.camera);
 
@@ -96,6 +93,28 @@ async function start() {
     },
   });
   if (import.meta.env.DEV) window.__tl = tl;
+
+  // Wait for one tap: it unlocks sound on every phone, then the opening plays by itself.
+  tl.pause(0);
+  intro.env.visible = false;
+  const btn = document.getElementById('openBtn');
+  gsap.fromTo(btn, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.4, ease: 'power3.out', delay: 0.2 });
+  gsap.fromTo('.open-btn > span', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.1, stagger: 0.12, ease: 'power3.out', delay: 0.35 });
+  btn.focus({ preventScroll: true });
+  btn.addEventListener('click', () => {
+    btn.disabled = true;
+    const audio = document.getElementById('song');
+    audio.volume = 0;
+    audio.play().then(() => gsap.to(audio, { volume: 0.85, duration: 2.5, ease: 'sine.inOut' })).catch(() => {});
+    gsap.to(btn, {
+      opacity: 0, scale: 1.08, filter: 'blur(6px)', duration: 0.7, ease: 'power2.in',
+      onComplete: () => { btn.remove(); },
+    });
+    document.getElementById('introStatus').textContent = 'Opening the invitation for Trisha and Uday.';
+    intro.env.visible = true;
+    introText();
+    tl.play(0);
+  }, { once: true });
 }
 
 function openSite() {
