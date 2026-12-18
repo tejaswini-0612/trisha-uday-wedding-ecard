@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Trisha &amp; Uday · 21.02.2027</title>
+  <meta name="description" content="Trisha & Uday — Sangeet on 20 February and Wedding on 21 February 2027 at Taj Taal Kutir, New Town, Kolkata." />
+  <meta name="theme-color" content="#f3e6e1" />
+  <meta property="og:title" content="Trisha & Uday · 21.02.2027" />
+  <meta property="og:description" content="You are warmly invited to celebrate with us at Taj Taal Kutir, Kolkata." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238a4b50'/%3E%3Ctext x='32' y='41' font-family='Georgia' font-size='24' fill='%23f3dcd4' text-anchor='middle'%3ET%26amp;U%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+</head>
+<body class="is-intro">
+  <a class="skip" href="#main">Skip to invitation</a>
+
+  <!-- One WebGL canvas drives both the opening and the 3D world behind the card -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <!-- Opening sequence (no interaction, plays by itself) -->
+  <div id="intro" aria-hidden="true">
+    <div class="intro-vignette"></div>
+    <p class="intro-line intro-top"><span>Kolkata</span></p>
+    <p class="intro-line intro-bottom"><span>21 · 02 · 2027</span></p>
+    <div class="intro-veil"></div>
+  </div>
+  <p class="sr-only" role="status" id="introStatus">Opening the invitation for Trisha and Uday.</p>
+
+  <button id="music" class="music" type="button" aria-pressed="false" aria-label="Play music">
+    <span class="music-disc" aria-hidden="true">
+      <svg viewBox="0 0 24 24" class="i-play"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+      <svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+    </span>
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="music-hint" aria-hidden="true">Tap for music</span>
+  </button>
+  <audio id="song" src="./audio/a-thousand-years.mp3" preload="auto" loop></audio>
+
+  <main id="main" class="site" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="names">
+      <p class="eyebrow reveal-up">Save the date</p>
+      <div class="seal-anchor" id="sealAnchor" aria-hidden="true"></div>
+      <h1 id="names" class="names">
+        <span class="split">Trisha</span>
+        <span class="amp">&amp;</span>
+        <span class="split">Uday</span>
+      </h1>
+      <p class="hero-date reveal-up"><span>21</span><i></i><span>02</span><i></i><span>2027</span></p>
+      <p class="hero-venue reveal-up">Taj Taal Kutir · New Town, Kolkata</p>
+      <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="panel quote-panel" aria-label="A note from the couple">
+      <div class="paper tilt">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <svg class="sprig" viewBox="0 0 120 30" aria-hidden="true"><path d="M2 15h116M60 15c-8-10-20-12-30-8M60 15c8-10 20-12 30-8M60 15c-8 10-20 12-30 8M60 15c8 10 20 12 30 8"/><circle cx="60" cy="15" r="3"/></svg>
+        <blockquote class="quote">
+          <p class="lines">In all the world, there is no heart for me like yours.</p>
+          <p class="lines">In all the world, there is no love for you like mine.</p>
+        </blockquote>
+        <p class="sign">Trisha &amp; Uday</p>
+      </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="panel count-panel" aria-labelledby="countTitle">
+      <p class="eyebrow">Counting the days</p>
+      <h2 id="countTitle" class="title">Until the celebrations begin</h2>
+      <div class="countdown" id="countdown" role="timer" aria-live="off">
+        <div class="unit"><div class="flip" data-unit="d"><span class="face">000</span></div><small>Days</small></div>
+        <div class="unit"><div class="flip" data-unit="h"><span class="face">00</span></div><small>Hours</small></div>
+        <div class="unit"><div class="flip" data-unit="m"><span class="face">00</span></div><small>Minutes</small></div>
+        <div class="unit"><div class="flip" data-unit="s"><span class="face">00</span></div><small>Seconds</small></div>
+      </div>
+      <p class="count-note" id="countNote">to the Sangeet · Saturday, 20 February 2027 · 6 PM</p>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="panel events-panel" aria-labelledby="eventsTitle">
+      <p class="eyebrow">Join us</p>
+      <h2 id="eventsTitle" class="title">The Celebrations</h2>
+
+      <article class="event paper tilt" aria-labelledby="ev1">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="event-date"><span class="d">20</span><span class="m">Feb</span><span class="y">2027</span></div>
+        <h3 id="ev1">Sangeet</h3>
+        <p class="when">Saturday, 20 February 2027<br />6:00 PM onwards</p>
+        <p class="where">Taj Taal Kutir, New Town<br /><span>Eco Park Gate No. 1</span></p>
+        <a class="btn" target="_blank" rel="noopener" data-cal="sangeet" href="#">Add to calendar</a>
+      </article>
+
+      <div class="divider" aria-hidden="true"><i></i><svg viewBox="0 0 40 40"><path d="M20 4c4 7 9 10 16 16-7 6-12 9-16 16-4-7-9-10-16-16 7-6 12-9 16-16z"/></svg><i></i></div>
+
+      <article class="event paper tilt" aria-labelledby="ev2">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="event-date"><span class="d">21</span><span class="m">Feb</span><span class="y">2027</span></div>
+        <h3 id="ev2">Wedding Ceremony</h3>
+        <p class="when">Sunday, 21 February 2027</p>
+        <p class="where">Taj Taal Kutir, New Town<br /><span>Eco Park Gate No. 1</span></p>
+        <a class="btn" target="_blank" rel="noopener" data-cal="wedding" href="#">Add to calendar</a>
+      </article>
+    </section>
+
+    <!-- VENUE -->
+    <section class="panel venue-panel" aria-labelledby="venueTitle">
+      <div class="arch-anchor" id="archAnchor" aria-hidden="true"></div>
+      <p class="eyebrow">The venue</p>
+      <h2 id="venueTitle" class="title">Taj Taal Kutir</h2>
+      <div class="paper venue-card tilt">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <p class="venue-sub">New Town · Eco Park Gate No. 1</p>
+        <address>No. 11E/65, Eco Tourism Park, Eco Park Rd,<br />Action Area II, New Town,<br />Kolkata, West Bengal 700161</address>
+        <a class="btn btn-solid" target="_blank" rel="noopener" href="https://maps.google.com/?cid=17483765123851865906">Get directions</a>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <footer class="panel closing" aria-label="Closing">
+      <p class="closing-line">We look forward to celebrating our love with you.</p>
+      <p class="closing-names">Trisha <span>&amp;</span> Uday</p>
+      <p class="closing-date">20 &amp; 21 February 2027 · Kolkata</p>
+    </footer>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
