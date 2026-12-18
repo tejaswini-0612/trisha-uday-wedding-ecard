@@ -183,7 +183,7 @@ function calendar() {
     const e = events[a.dataset.cal];
     const q = new URLSearchParams({ action: 'TEMPLATE', text: e.text, dates: e.dates, details: e.details, location: loc });
     a.href = `https://calendar.google.com/calendar/render?${q}`;
-    a.setAttribute('aria-label', `Add ${e.text} to Google Calendar (opens in a new tab)`);
+    a.setAttribute('aria-label', `Add ${e.text} to Google Calendar`);
   });
 }
 
